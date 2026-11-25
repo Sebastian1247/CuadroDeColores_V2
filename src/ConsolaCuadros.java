@@ -1,4 +1,5 @@
 import java.util.List;
+import java.util.Queue;
 
 /**
  * Vista en consola del juego y única clase que escribe en pantalla.
@@ -19,6 +20,24 @@ public class ConsolaCuadros {
         System.out.println("        CUADROS DE COLORES");
         System.out.println("          Version basica");
         System.out.println(LINEA_DOBLE);
+    }
+
+    public void mostrarRecorrido(Queue<Nodo> recorrido) {
+        System.out.println("\n" + LINEA_SIMPLE);
+        System.out.println("            ESTADOS DEL BFS");
+        System.out.println(LINEA_SIMPLE);
+
+        int numero = 1;
+        while(!recorrido.isEmpty()) {
+            Nodo nodo = recorrido.poll();
+            String origen = "tablero inicial";
+            if(nodo.movimiento() != null) {
+                origen = describirMovimiento(nodo.padre().estado(), nodo.movimiento());
+            }
+            System.out.println("\nEstado " + numero + ": " + origen);
+            mostrarTablero(nodo.estado());
+            numero++;
+        }
     }
 
     /**

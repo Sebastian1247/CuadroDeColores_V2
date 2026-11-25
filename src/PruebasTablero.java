@@ -1,4 +1,6 @@
+import java.util.ArrayDeque;
 import java.util.List;
+import java.util.Queue;
 import java.util.Random;
 
 /** Pruebas manuales del modelo, el buscador y el generador. */
@@ -80,9 +82,9 @@ public class PruebasTablero {
     private static void probarBuscador() {
         System.out.println("\n=== Pruebas de BuscadorBFS ===");
         Tablero inicial = crearTableroEjemplo();
-
+        Queue<Nodo> recorrido = new ArrayDeque<>();
         // 7. Solucion minima del ejemplo del PDF
-        List<Nodo> camino = new BuscadorBFS().buscar(inicial);
+        List<Nodo> camino = new BuscadorBFS().buscar(inicial, recorrido);
         verificar("Encontro solucion", camino != null);
         if (camino != null) {
             verificar("Son 10 movimientos (como en el PDF)", camino.size() - 1 == 10);
@@ -90,10 +92,11 @@ public class PruebasTablero {
                     camino.get(camino.size() - 1).estado().estaVacio());
         }
         consola.mostrarSolucion(camino);
-
+        consola.mostrarRecorrido(recorrido);
         // 8. Tablero ya vacio: camino con solo el nodo inicial (0 movimientos)
         Tablero vacio = new Tablero(new Ficha[2][2], inicial.getSalidas());
-        List<Nodo> caminoVacio = new BuscadorBFS().buscar(vacio);
+        Queue<Nodo> recorridoVacio = new ArrayDeque<>();
+        List<Nodo> caminoVacio = new BuscadorBFS().buscar(vacio, recorridoVacio);
         verificar("Tablero vacio se resuelve con 0 movimientos",
                 caminoVacio != null && caminoVacio.size() == 1);
     }
@@ -109,7 +112,8 @@ public class PruebasTablero {
         for (int k = 0; k < 3; k++) {
             Tablero generado = generador.generar();
             consola.mostrarTablero(generado);
-            List<Nodo> sol = new BuscadorBFS().buscar(generado);
+            Queue<Nodo> recorridoGenerado = new ArrayDeque<>();
+            List<Nodo> sol = new BuscadorBFS().buscar(generado, recorridoGenerado);
             verificar("Tiene solucion", sol != null);
             verificar("Esta lleno", generado.estaLleno());
             if (sol != null) {

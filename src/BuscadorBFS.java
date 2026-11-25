@@ -20,10 +20,11 @@ public class BuscadorBFS {
      * Un estado se marca como explorado al entrar a la cola, y la meta se revisa al sacarlo.
      *
      * @param inicial tablero desde el que empieza la búsqueda
+     * @param recorrido cola donde se guarda cada estado en el orden en que sale de la frontera
      * @return camino de nodos desde el tablero inicial hasta el tablero vacío,
      *         o {@code null} si no hay solución
      */
-    public List<Nodo> buscar(Tablero inicial) {
+    public List<Nodo> buscar(Tablero inicial, Queue<Nodo> recorrido) {
         Queue<Nodo> frontera = new ArrayDeque<>();
         Set<Tablero> explorados = new HashSet<>();
         estadosExplorados = 0;
@@ -34,6 +35,7 @@ public class BuscadorBFS {
         Nodo meta = null;
         while (!frontera.isEmpty() && meta == null) {
             Nodo actual = frontera.poll();
+            recorrido.add(actual);
             estadosExplorados++;
 
             if (actual.estado().estaVacio()) {

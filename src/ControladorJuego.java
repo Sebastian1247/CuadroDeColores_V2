@@ -1,4 +1,6 @@
+import java.util.ArrayDeque;
 import java.util.List;
+import java.util.Queue;
 
 /**
  * Coordina una partida: genera el tablero, busca la solución midiendo el tiempo
@@ -40,13 +42,15 @@ public class ControladorJuego {
     public void jugar() {
         consola.mostrarTitulo();
         Tablero tablero = generador.generar();
+        Queue<Nodo> recorrido = new ArrayDeque<>();
 
         long inicio = System.nanoTime();
-        List<Nodo> camino = buscador.buscar(tablero);
+        List<Nodo> camino = buscador.buscar(tablero, recorrido);
         long duracion = System.nanoTime() - inicio;
 
         consola.mostrarSolucion(camino);
         consola.mostrarResumen(tablero, camino, buscador.getEstadosExplorados(), duracion);
+        consola.mostrarRecorrido(recorrido);
     }
 }
 
