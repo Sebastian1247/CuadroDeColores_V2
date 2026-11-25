@@ -1,7 +1,10 @@
-{
+﻿{
     "java.project.sourcePaths": ["src"],
     "java.project.outputPath": "bin",
     "java.project.referencedLibraries": [
         "lib/**/*.jar"
-    ]
+    ],
+    "code-runner.executorMap": {
+        "java": "cd $workspaceRoot; javac -encoding UTF-8 -d bin src/*.java; if ($?) { java -cp bin $fileNameWithoutExt }"
+    }
 }

@@ -44,7 +44,7 @@
 
         <!-- ===================== ConsolaCuadros ===================== -->
         <mxCell id="consola" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="ConsolaCuadros" vertex="1">
-          <mxGeometry height="372" width="640" x="1040" y="0" as="geometry" />
+          <mxGeometry height="398" width="640" x="1040" y="0" as="geometry" />
         </mxCell>
         <mxCell id="consola-1" parent="consola" style="text;fontStyle=4;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- RESET: String" vertex="1">
           <mxGeometry height="26" width="640" y="26" as="geometry" />
@@ -70,43 +70,46 @@
         <mxCell id="consola-7" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ mostrarResumen(inicial: Tablero, camino: List&amp;lt;Nodo&amp;gt;, estadosExplorados: int, nanosegundos: long): void" vertex="1">
           <mxGeometry height="26" width="640" y="190" as="geometry" />
         </mxCell>
-        <mxCell id="consola-8" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- construirBordeHorizontal(tablero: Tablero, lado: Direccion): String" vertex="1">
+        <mxCell id="consola-7b" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ mostrarRecorrido(recorrido: Queue&amp;lt;Nodo&amp;gt;): void" vertex="1">
           <mxGeometry height="26" width="640" y="216" as="geometry" />
         </mxCell>
-        <mxCell id="consola-9" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- construirBorde(tablero: Tablero, lado: Direccion, indice: int, borde: String): String" vertex="1">
+        <mxCell id="consola-8" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- construirBordeHorizontal(tablero: Tablero, lado: Direccion): String" vertex="1">
           <mxGeometry height="26" width="640" y="242" as="geometry" />
         </mxCell>
-        <mxCell id="consola-10" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- construirCasilla(ficha: Ficha): String" vertex="1">
+        <mxCell id="consola-9" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- construirBorde(tablero: Tablero, lado: Direccion, indice: int, borde: String): String" vertex="1">
           <mxGeometry height="26" width="640" y="268" as="geometry" />
         </mxCell>
-        <mxCell id="consola-11" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- obtenerColorFondo(color: Color): String" vertex="1">
+        <mxCell id="consola-10" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- construirCasilla(ficha: Ficha): String" vertex="1">
           <mxGeometry height="26" width="640" y="294" as="geometry" />
         </mxCell>
-        <mxCell id="consola-12" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- obtenerColorLetra(color: Color): String" vertex="1">
+        <mxCell id="consola-11" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- obtenerColorFondo(color: Color): String" vertex="1">
           <mxGeometry height="26" width="640" y="320" as="geometry" />
         </mxCell>
-        <mxCell id="consola-13" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- describirMovimiento(antes: Tablero, movimiento: Movimiento): String" vertex="1">
+        <mxCell id="consola-12" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- obtenerColorLetra(color: Color): String" vertex="1">
           <mxGeometry height="26" width="640" y="346" as="geometry" />
+        </mxCell>
+        <mxCell id="consola-13" parent="consola" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- describirMovimiento(antes: Tablero, movimiento: Movimiento): String" vertex="1">
+          <mxGeometry height="26" width="640" y="372" as="geometry" />
         </mxCell>
 
         <!-- ===================== BuscadorBFS ===================== -->
         <mxCell id="bfs" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="BuscadorBFS" vertex="1">
-          <mxGeometry height="138" width="340" x="0" y="300" as="geometry" />
+          <mxGeometry height="138" width="400" x="0" y="300" as="geometry" />
         </mxCell>
         <mxCell id="bfs-1" parent="bfs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- estadosExplorados: int" vertex="1">
-          <mxGeometry height="26" width="340" y="26" as="geometry" />
+          <mxGeometry height="26" width="400" y="26" as="geometry" />
         </mxCell>
         <mxCell id="bfs-s" parent="bfs" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="340" y="52" as="geometry" />
+          <mxGeometry height="8" width="400" y="52" as="geometry" />
         </mxCell>
-        <mxCell id="bfs-2" parent="bfs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ buscar(inicial: Tablero): List&amp;lt;Nodo&amp;gt;" vertex="1">
-          <mxGeometry height="26" width="340" y="60" as="geometry" />
+        <mxCell id="bfs-2" parent="bfs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ buscar(inicial: Tablero, recorrido: Queue&amp;lt;Nodo&amp;gt;): List&amp;lt;Nodo&amp;gt;" vertex="1">
+          <mxGeometry height="26" width="400" y="60" as="geometry" />
         </mxCell>
         <mxCell id="bfs-3" parent="bfs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ getEstadosExplorados(): int" vertex="1">
-          <mxGeometry height="26" width="340" y="86" as="geometry" />
+          <mxGeometry height="26" width="400" y="86" as="geometry" />
         </mxCell>
         <mxCell id="bfs-4" parent="bfs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- reconstruirCamino(meta: Nodo): List&amp;lt;Nodo&amp;gt;" vertex="1">
-          <mxGeometry height="26" width="340" y="112" as="geometry" />
+          <mxGeometry height="26" width="400" y="112" as="geometry" />
         </mxCell>
 
         <!-- ===================== GeneradorTablero ===================== -->

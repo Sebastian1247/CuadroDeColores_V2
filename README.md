@@ -29,9 +29,10 @@ El programa no requiere datos del usuario: la versión básica se construye con 
 
 1. Se muestra el título.
 2. `GeneradorTablero` crea un tablero de 2x2 aleatorio con dos salidas, una negra y una roja, y lo llena de fichas garantizando que tenga solución.
-3. `BuscadorBFS` encuentra la secuencia mínima de movimientos para vaciar el tablero.
+3. `BuscadorBFS` encuentra la secuencia mínima de movimientos para vaciar el tablero y, mientras busca, guarda en una cola (`Queue<Nodo> recorrido`) cada estado que revisa.
 4. `ConsolaCuadros` muestra el tablero inicial y, para cada movimiento, qué ficha se movió, hacia dónde, si salió del tablero y cómo quedó el tablero.
-5. Al final se imprime un resumen con el tamaño del tablero, los movimientos mínimos, los estados explorados por la búsqueda, el tiempo de búsqueda, las salidas y la cantidad de fichas de cada color.
+5. Se imprime un resumen con el tamaño del tablero, los movimientos mínimos, los estados explorados por la búsqueda, el tiempo de búsqueda, las salidas y la cantidad de fichas de cada color.
+6. Al final, bajo el título `ESTADOS DEL BFS`, la consola saca uno por uno los estados de la cola del recorrido y los imprime en el orden en que la búsqueda los revisó, con el movimiento que produjo cada uno.
 
 Ejemplo de un tablero (las letras en el borde son las salidas):
 
@@ -59,6 +60,7 @@ Ejemplo de un tablero (las letras en el borde son las salidas):
 | Colores no necesariamente uniformes | Después de garantizar una ficha de cada color, el resto se elige al azar (por ejemplo, 3 rojas y 1 negra) |
 | Lista de movimientos mínima | Búsqueda en anchura (BFS) |
 | Imprimir cada movimiento | `ConsolaCuadros.mostrarSolucion` dibuja el tablero después de cada paso |
+| Imprimir todos los estados del BFS | `BuscadorBFS.buscar` llena una cola con cada estado que revisa y `ConsolaCuadros.mostrarRecorrido` la vacía con `poll()` imprimiendo cada estado |
 | Siempre debe haber solución | El tablero se genera jugando al revés desde el tablero vacío (ver *Decisiones de diseño*) |
 | Constructor sin parámetros, 2x2, 2 colores, 2 salidas | `ControladorJuego()` y `GeneradorTablero()` usan los valores de la versión básica |
 
@@ -96,6 +98,15 @@ La implementación sigue la del libro, con dos detalles:
 El camino se reconstruye siguiendo los padres desde el nodo meta hasta el inicial y después se invierte. `buscar()` devuelve la lista de nodos (y no solo los movimientos) para que la vista pueda mostrar el tablero resultante de cada paso; devuelve `null` si no existe solución, lo que lo distingue del caso de un tablero ya resuelto (una lista con un solo nodo).
 
 Con el tablero del ejemplo del enunciado (`N R / R N`, salida negra arriba de la columna 0 y salida roja abajo de la columna 1), la búsqueda encuentra una solución de **10 movimientos**, la misma cantidad que muestra la secuencia del PDF.
+
+### Recorrido de la búsqueda
+
+Además del camino, la búsqueda registra **todos los estados que revisa**. `ControladorJuego` crea una cola vacía (`Queue<Nodo> recorrido = new ArrayDeque<>()`) y se la pasa a `buscar(tablero, recorrido)`; cada vez que BFS saca un nodo de la frontera con `poll()`, lo agrega a esa cola. Al terminar, `ConsolaCuadros.mostrarRecorrido` la vacía con `poll()` e imprime cada estado con su número, el movimiento que lo produjo y su tablero.
+
+- Como la frontera es FIFO, los estados aparecen **por niveles**: primero el inicial, luego todos los que están a un movimiento, luego a dos, y así; el último es el tablero vacío.
+- **Ningún estado se repite**, porque un tablero solo entra a la frontera si no estaba en el conjunto de explorados. Por eso el tamaño del recorrido es igual a los estados explorados del resumen (40 en el ejemplo del enunciado).
+- La cola se recibe **como parámetro** en lugar de guardarse como atributo del buscador, para que todo lo que entra y sale de la búsqueda se vea en la firma de `buscar` y una búsqueda no dependa del estado que dejó la anterior.
+- Se imprime después del resumen porque `poll()` deja la cola vacía.
 
 ### Generación del tablero jugando al revés
 
@@ -173,7 +184,7 @@ Coordina el juego: genera el tablero, busca la solución, mide el tiempo y pide 
 |---|---|---|
 | `ControladorJuego()` | public | Versión básica: crea un generador de 2x2 con dos colores, un buscador y una consola |
 | `ControladorJuego(GeneradorTablero, BuscadorBFS, ConsolaCuadros)` | public | Recibe las piezas ya configuradas, por ejemplo un generador con semilla o de otro tamaño |
-| `jugar()` | public | Muestra el título, genera el tablero, busca la solución midiendo el tiempo y muestra la solución y el resumen |
+| `jugar()` | public | Muestra el título, genera el tablero, crea la cola del recorrido, busca la solución midiendo el tiempo y muestra la solución, el resumen y el recorrido |
 
 ### ConsolaCuadros
 
@@ -185,6 +196,7 @@ Vista en consola y única clase que escribe en pantalla. Dibuja el tablero con l
 | `mostrarTablero(Tablero tablero)` | public | Dibuja el tablero con sus fichas y salidas |
 | `mostrarSolucion(List<Nodo> camino)` | public | Muestra el tablero inicial y cada movimiento con el tablero resultante; avisa si no hay solución |
 | `mostrarResumen(Tablero inicial, List<Nodo> camino, int estadosExplorados, long nanosegundos)` | public | Imprime tamaño, movimientos mínimos, estados explorados, tiempo, salidas y fichas por color |
+| `mostrarRecorrido(Queue<Nodo> recorrido)` | public | Saca con `poll()` cada estado de la cola del recorrido y lo imprime numerado, con el movimiento que lo produjo y su tablero; la cola queda vacía |
 | `construirBordeHorizontal(Tablero, Direccion lado)` | private | Arma la línea superior o inferior con las salidas en su columna |
 | `construirBorde(Tablero, Direccion lado, int indice, String borde)` | private | Devuelve la letra coloreada de la salida en ese lugar, o el carácter de borde si no hay |
 | `construirCasilla(Ficha ficha)` | private | Casilla de tres caracteres con fondo de color, o un punto si está vacía |
@@ -198,7 +210,7 @@ Búsqueda en anchura de la secuencia mínima de movimientos para vaciar el table
 
 | Método | Acceso | Descripción |
 |---|---|---|
-| `buscar(Tablero inicial)` | public | Devuelve el camino de nodos desde el tablero inicial hasta el vacío, o `null` si no hay solución |
+| `buscar(Tablero inicial, Queue<Nodo> recorrido)` | public | Devuelve el camino de nodos desde el tablero inicial hasta el vacío, o `null` si no hay solución; agrega a `recorrido` cada nodo que saca de la frontera |
 | `getEstadosExplorados()` | public | Cantidad de estados que expandió la última búsqueda |
 | `reconstruirCamino(Nodo meta)` | private | Sigue los padres desde la meta y devuelve el camino ordenado del inicio a la meta |
 
@@ -307,7 +319,7 @@ Los colores de la versión básica, `NEGRO` y `ROJO`, cada uno con la letra que 
 Pruebas manuales que imprimen `[OK]` o `[FALLA]` por cada verificación. Se agrupan en tres métodos:
 
 - `probarTablero()`: movimientos válidos, salida rechazada por color, inmutabilidad de `aplicar()`, `equals()`/`hashCode()`, copia profunda, `estaVacio()` y `estaLleno()`.
-- `probarBuscador()`: la solución del ejemplo del enunciado tiene 10 movimientos y termina en un tablero vacío; un tablero vacío se resuelve con cero movimientos.
+- `probarBuscador()`: la solución del ejemplo del enunciado tiene 10 movimientos y termina en un tablero vacío, y se imprime su recorrido; un tablero vacío se resuelve con cero movimientos.
 - `probarGenerador()`: con una semilla fija, los tableros generados están llenos y tienen solución.
 
 ### Keyboard
