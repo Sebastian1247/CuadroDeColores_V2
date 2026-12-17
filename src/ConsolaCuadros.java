@@ -22,6 +22,12 @@ public class ConsolaCuadros {
         System.out.println(LINEA_DOBLE);
     }
 
+    /**
+     * Muestra todos los estados que revisó la búsqueda, en el orden en que
+     * salieron de la frontera. Vacía la cola al imprimirla.
+     *
+     * @param recorrido cola de nodos en el orden en que el BFS los exploró
+     */
     public void mostrarRecorrido(Queue<Nodo> recorrido) {
         System.out.println("\n" + LINEA_SIMPLE);
         System.out.println("            ESTADOS DEL BFS");
